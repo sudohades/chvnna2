@@ -1,0 +1,47 @@
+# /etc/systemd/system/chama-invest.service
+#
+# SETUP
+# ─────
+# 1. Copy to /etc/systemd/system/chama-invest.service
+# 2. Edit WorkingDirectory and EnvironmentFile paths.
+# 3. sudo systemctl daemon-reload
+# 4. sudo systemctl enable --now chama-invest
+#
+# COMMANDS
+# ────────
+#   sudo systemctl start   chama-invest
+#   sudo systemctl stop    chama-invest
+#   sudo systemctl restart chama-invest
+#   sudo systemctl status  chama-invest
+#   journalctl -u chama-invest -f          # tail live logs
+
+[Unit]
+Description=Chama Invest Node.js Server
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/chama-invest
+
+# Load environment variables from a .env file on the server
+EnvironmentFile=/var/www/chama-invest/.env
+
+# Start the built Nitro server
+ExecStart=/usr/bin/node .output/server/index.mjs
+
+# Restart on crash with a 5-second back-off
+Restart=on-failure
+RestartSec=5s
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/www/chama-invest
+
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,44 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Chama Invest — Git ignore
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Dependencies
+node_modules/
+
+# Build output (Vite/TanStack Start/Nitro)
+.output/
+.dist/
+dist/
+build/
+
+# Env files (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# Local/IDE
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+*.bak
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# OS generated
+Thumbs.db
+
+# systemd/production artifacts (if generated locally)
+*.pid
+*.sock
+
+# Database files (if ever used in dev)
+*.sqlite
+*.sqlite3
+
